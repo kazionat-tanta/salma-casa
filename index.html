@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Product photos: stock images from Pexels (Pexels License - free for commercial use, no attribution required). Sources in card order - bedding: pexels.com/photo/12101227, /4045539, /32795059, /5908241, /13245213, /12553184, /18905329, /19743612; towels: /4210378, /282892, /5424920, /3610006, /4238996, /30982829, /32290734, /19014649. Replace with the brand's own photos before launch. -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -131,21 +132,13 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
 .card.in{opacity:1;transform:none}
 .card:hover{box-shadow:0 18px 34px -22px rgba(120,70,80,.65)}
 .ph{
-  position:relative;aspect-ratio:4/5;overflow:hidden;
-  background:
-    linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 62%),
-    radial-gradient(95% 75% at 18% 8%,rgba(255,255,255,.92),rgba(255,255,255,0) 62%),
-    radial-gradient(80% 70% at 88% 92%,rgba(255,255,255,.38),rgba(255,255,255,0) 72%),
-    repeating-linear-gradient(calc(98deg + var(--r,0deg)),rgba(255,255,255,.16) 0 4%,rgba(140,84,94,.05) 11%,rgba(255,255,255,0) 19%),
-    linear-gradient(165deg,hsl(calc(348 + var(--h,0)) 58% 93%),hsl(calc(338 + var(--h,0)) 43% 78%));
+  position:relative;aspect-ratio:4/5;overflow:hidden;background:#F3E4E1;
 }
-.ph::after{
-  content:"";position:absolute;left:12%;right:12%;bottom:11px;height:1px;
-  background:linear-gradient(to left,transparent,rgba(195,160,92,.75),transparent);
-}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .ph-tag{
-  position:absolute;top:8px;inset-inline-start:8px;font-size:9px;letter-spacing:.06em;
-  padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.72);color:var(--plum-soft);
+  position:absolute;top:7px;inset-inline-start:7px;font-size:8.5px;letter-spacing:.04em;
+  padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.66);color:var(--plum-soft);
+  backdrop-filter:blur(2px);
 }
 .card-b{padding:11px 11px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
 .card-b h3{font-size:14px;font-weight:700;line-height:1.4;min-height:39px}
@@ -176,6 +169,14 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
 .foot-rule{width:64px;height:1px;background:rgba(233,214,172,.5);margin:16px auto}
 .foot-note{font-size:11.5px;color:#C9B3B3;line-height:1.8;max-width:420px;margin:0 auto}
 .foot-copy{font-size:10.5px;color:#9A8385;margin-top:14px;letter-spacing:.04em}
+.foot-social{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.foot-social a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(233,214,172,.40);color:#EBD9D6;transition:.2s}
+.foot-social a:hover{background:rgba(233,214,172,.15);color:#fff}
+.foot-social svg{width:17px;height:17px}
+.foot-contact{margin-top:18px;padding-top:16px;border-top:1px solid rgba(233,214,172,.25);max-width:300px;margin-inline:auto}
+.fc-label{font-size:10.5px;letter-spacing:.16em;color:var(--gold-light);text-transform:uppercase}
+.fc-num{font-size:19px;letter-spacing:.08em;color:#F7E9E6;margin-top:5px;font-weight:500}
+.fc-note{font-size:10.5px;color:#B49A9C;margin-top:3px}
 
 /* ---------- order sheet ---------- */
 .ovl{position:fixed;inset:0;background:rgba(59,42,46,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;backdrop-filter:blur(2px)}
@@ -287,6 +288,26 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
   <div class="foot-tag">Luxury Bedding &amp; Home Textiles</div>
   <div class="foot-rule"></div>
   <p class="foot-note">مفارش سرير وفوط. صفحة عرض تجريبية — الأسماء والمقاسات والأسعار نماذج، والصور توضيحية.</p>
+  <!-- Social links below are PLACEHOLDERS (salmacasa handles) - replace with the real accounts before launch. -->
+  <div class="foot-social">
+    <a href="https://www.instagram.com/salmacasa/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@salmacasa" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.75-1.77C18.25 5 12 5 12 5s-6.25 0-7.85.43A2.5 2.5 0 0 0 2.4 7.2 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.75 1.77C5.75 19 12 19 12 19s6.25 0 7.85-.43a2.5 2.5 0 0 0 1.75-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12Z"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@salmacasa" target="_blank" rel="noopener" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8a5 5 0 0 1-1.2-3.3h-3v12.1a2.6 2.6 0 1 1-1.9-2.5V9a5.6 5.6 0 1 0 4.9 5.6V9.4a8 8 0 0 0 4.1 1.2V7.6a4.9 4.9 0 0 1-2.9-1.8Z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/salmacasa" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 8.5h2.2V5.4h-2.6c-2.4 0-4 1.6-4 4v1.7H8v3.2h2.1V21h3.3v-6.7h2.3l.4-3.2h-2.7V9.6c0-.7.4-1.1 1.1-1.1Z"/></svg>
+    </a>
+  </div>
+  <div class="foot-contact">
+    <div class="fc-label">للطلب والاستفسار</div>
+    <div class="fc-num" dir="ltr">01000000000</div>
+    <div class="fc-note">رقم تجريبي — يتغير برقم المحل</div>
+  </div>
   <div class="foot-copy" dir="ltr">© 2026 Salma Casa</div>
 </footer>
 
@@ -349,11 +370,10 @@ const TOWELS = [
 
 const egp = n => n.toLocaleString('en-US');
 
-function render(list, host, base){
-  base = base || 0;
+function render(list, host, prefix){
   host.innerHTML = list.map((it,i)=>`
-    <article class="card" style="--h:${base+(i*7)%18};--r:${(i%3)*9}deg">
-      <div class="ph"><span class="ph-tag">صورة توضيحية</span></div>
+    <article class="card">
+      <div class="ph"><img src="${prefix}-${i+1}.jpg" alt="${it.n}" loading="lazy" width="520" height="650"><span class="ph-tag">صورة توضيحية</span></div>
       <div class="card-b">
         <h3>${it.n}</h3>
         <span class="size">${it.s}</span>
@@ -362,8 +382,8 @@ function render(list, host, base){
       </div>
     </article>`).join('');
 }
-render(BED, document.getElementById('grid-bed'));
-render(TOWELS, document.getElementById('grid-towels'), -14);
+render(BED, document.getElementById('grid-bed'), 'bed');
+render(TOWELS, document.getElementById('grid-towels'), 'towel');
 
 // reveal on scroll
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
