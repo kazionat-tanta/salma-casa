@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Product photos: stock images from Pexels (Pexels License - free for commercial use, no attribution required). Sources in card order - bedding: pexels.com/photo/12101227, /4045539, /32795059, /5908241, /13245213, /12553184, /18905329, /19743612; towels: /4210378, /282892, /5424920, /3610006, /4238996, /30982829, /32290734, /19014649. Replace with the brand's own photos before launch. -->
+<!-- Product photos: bedding images (bed-*.jpg) are the brand's own photos, processed by Salma Casa; the "real product" strip uses the same shoot (real-*.jpg). Towel photos remain stock images from Pexels (Pexels License - free for commercial use, no attribution required): pexels.com/photo/4210378, /282892, /5424920, /3610006, /4238996, /30982829, /32290734, /19014649. Sizes and prices are sample data for the demo. -->-->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -170,6 +170,9 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
   margin-top:44px;background:linear-gradient(170deg,#3B2A2E,#2C2023);color:#F3E4E1;
   text-align:center;padding:34px 18px 30px;
 }
+.strip-sec{padding-bottom:8px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px}
+.strip img{width:148px;height:185px;object-fit:cover;border-radius:16px;flex:none;scroll-snap-align:start;box-shadow:0 10px 24px -18px rgba(90,50,60,.7)}
 .site-foot img{width:78px;height:78px;border-radius:50%;margin:0 auto 12px;box-shadow:0 0 0 1px rgba(233,214,172,.45)}
 .foot-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;letter-spacing:.09em}
 .foot-tag{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-light);margin-top:4px}
@@ -277,6 +280,23 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
     <div class="grid" id="grid-bed" aria-live="polite"></div>
   </section>
 
+  <section class="sec strip-sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Real Photos</div>
+        <h2>صور حقيقية من المنتج</h2>
+      </div>
+      <p>صور من نفس الشغل — من غير تعديل على التفاصيل</p>
+    </div>
+    <div class="strip">
+      <img src="real-kids.jpg" alt="طقم مفارش أطفال يونيكورن" loading="lazy" width="300" height="375">
+      <img src="real-feather.jpg" alt="طقم مفارش ريشة" loading="lazy" width="300" height="375">
+      <img src="real-tree.jpg" alt="طقم مفارش شجر" loading="lazy" width="300" height="375">
+      <img src="real-daisy.jpg" alt="طقم مفارش ديزي" loading="lazy" width="300" height="375">
+      <img src="real-pink.jpg" alt="طقم مفارش ورد" loading="lazy" width="300" height="375">
+    </div>
+  </section>
+
   <section class="sec" id="towels">
     <div class="sec-head">
       <div>
@@ -336,14 +356,11 @@ h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
 
 <script>
 const BED = [
-  {n:"طقم مفارش ساتان", s:"كينج — 240×260 سم", p:2450},
-  {n:"طقم مفارش قطن مطرز", s:"دوبل — 220×240 سم", p:1890},
-  {n:"طقم مفارش كلاسيك بالدانتيل", s:"دوبل — 200×220 سم", p:1650},
-  {n:"طقم مفارش شتوي مبطن", s:"كينج — 240×260 سم", p:2950},
-  {n:"طقم مفارش أطفال", s:"سنجل — 160×200 سم", p:1150},
-  {n:"طقم مفارش سادة بمطرز ذهبي", s:"سوبر كينج — 260×280 سم", p:3200},
-  {n:"طقم مفارش مخمل", s:"كينج — 240×260 سم", p:2700},
-  {n:"طقم مفارش مشجر", s:"دوبل — 220×240 سم", p:1750}
+  {n:"طقم مفارش ورد", s:"سرير كبير — ⁦240×250⁩ سم", p:2450, i:"bed-pink.jpg"},
+  {n:"طقم مفارش شجر", s:"سرير كبير — ⁦240×250⁩ سم", p:1890, i:"bed-tree.jpg"},
+  {n:"طقم مفارش ديزي", s:"سرير كبير — ⁦240×250⁩ سم", p:1650, i:"bed-daisy.jpg"},
+  {n:"طقم مفارش ريشة", s:"سرير كبير — ⁦240×250⁩ سم", p:2950, i:"bed-feather.jpg"},
+  {n:"طقم مفارش أطفال يونيكورن", s:"سرير أطفال — ⁦180×240⁩ سم", p:1150, i:"bed-kids.jpg"}
 ];
 const TOWELS = [
   {n:"طقم فوط قطن 5 قطع", s:"70×140 سم", p:850},
@@ -361,7 +378,7 @@ const egp = n => n.toLocaleString('en-US');
 function render(list, host, prefix){
   host.innerHTML = list.map((it,i)=>`
     <article class="card">
-      <div class="ph"><img src="${prefix}-${i+1}.jpg" alt="${it.n}" loading="lazy" width="520" height="650"><span class="ph-tag">صورة توضيحية</span></div>
+      <div class="ph"><img src="${it.i || prefix+'-'+(i+1)+'.jpg'}" alt="${it.n}" loading="lazy" width="520" height="650">${it.i?'':'<span class="ph-tag">صورة توضيحية</span>'}</div>
       <div class="card-b">
         <h3>${it.n}</h3>
         <span class="size">${it.s}</span>
